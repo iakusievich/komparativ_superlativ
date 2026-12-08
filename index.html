@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutsch Vibe // Komparativ & Superlativ (A2/B1)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            indigo: '#6366f1',
+                            violet: '#8b5cf6',
+                            mint: '#10b981',
+                            coral: '#f43f5e',
+                            amber: '#f59e0b',
+                            dark: '#0f172a',
+                            card: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and glassmorphism utilities */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .flip-card-inner {
+            transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s ease-out forwards;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 pb-28">
+
+    <!-- Top Sticky Navigation & Progress Header -->
+    <header class="sticky top-0 z-40 glass-panel bg-white/80 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Brand / Lesson Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white font-display font-extrabold text-lg shadow-md">
+                        DE
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Level A2–B1</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">Teens Edition (15–16 J.)</span>
+                        </div>
+                        <h1 class="font-display font-bold text-base sm:text-lg leading-tight">Komparativ, Superlativ, <span class="text-indigo-600 dark:text-indigo-400">als</span> & <span class="text-emerald-600 dark:text-emerald-400">wie</span></h1>
+                    </div>
+                </div>
+
+                <!-- Right Controls: XP Counter, Teacher Guide Button, Theme Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- XP Badge -->
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60">
+                        <span class="text-base">⚡</span>
+                        <div class="text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-300">
+                            <span id="xp-score">0</span> <span class="font-normal opacity-80">/ <span id="xp-max">0</span> XP</span>
+                        </div>
+                    </div>
+
+                    <!-- Teacher Notes Button -->
+                    <button onclick="toggleTeacherModal(true)" class="px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5 border border-slate-200 dark:border-slate-700">
+                        <span>👩‍🏫</span>
+                        <span class="hidden md:inline">Methodik & Lösungen</span>
+                        <span class="md:hidden">Guide</span>
+                    </button>
+
+                    <!-- Dark/Light Theme Toggle -->
+                    <button id="theme-toggle" aria-label="Theme wechseln" class="p-2 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition border border-slate-200 dark:border-slate-700">
+                        <span id="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Overall Progress Bar -->
+            <div class="mt-2.5 flex items-center gap-3">
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="global-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <span id="global-progress-text" class="text-xs font-bold text-slate-600 dark:text-slate-400 w-10 text-right">0%</span>
+            </div>
+
+            <!-- Quick Jump Anchor Pills -->
+            <nav class="flex items-center gap-1.5 overflow-x-auto pt-2.5 pb-0.5 no-scrollbar text-xs font-semibold">
+                <a href="#warmup" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 whitespace-nowrap transition">0. Vibe-Check</a>
+                <a href="#grammar" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">1. Die Regeln</a>
+                <a href="#controlled" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">2. Controlled Drill</a>
+                <a href="#semi-controlled" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">3. Semi-Controlled</a>
+                <a href="#freer" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 whitespace-nowrap transition">4. Dein Hot Take</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Lesson Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-12">
+
+        <!-- ========================================================= -->
+        <!-- SECTION 0: WARM-UP / LEAD-IN (DER VIBE-CHECK)             -->
+        <!-- ========================================================= -->
+        <section id="warmup" class="scroll-mt-32">
+            <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-emerald-400/20 blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-3">Stufe 0 • Lead-in & Vibe-Check</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Was ist dein Favorit? Entscheide dich! 🔥</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base max-w-2xl mb-6">
+                        Klicke auf deine Meinung zu diesen drei Battles und schau dir an, wie wir auf Deutsch vergleichen.
+                    </p>
+
+                    <div id="poll-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Polls injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1: GRAMMAR PRESENTATION (DIE REGELN)              -->
+        <!-- ========================================================= -->
+        <section id="grammar" class="scroll-mt-32 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Stufe 1 • Grammatik-Check</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Die Regeln – Kurz & Knackig ⚡</h2>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Klicke auf die Tabs & Karten für Beispiele.</p>
+            </div>
+
+            <!-- Interactive Grammar Tabs -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="flex flex-wrap border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 p-2 gap-2">
+                    <button onclick="switchGrammarTab('tab-basics')" id="btn-tab-basics" class="grammar-tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold bg-indigo-600 text-white shadow-sm transition">
+                        1. Positiv, Komparativ & Superlativ
+                    </button>
+                    <button onclick="switchGrammarTab('tab-als-wie')" id="btn-tab-als-wie" class="grammar-tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+                        2. <span class="underline decoration-emerald-500 decoration-2">wie</span> vs. <span class="underline decoration-rose-500 decoration-2">als</span>
+                    </button>
+                    <button onclick="switchGrammarTab('tab-irregulars')" id="btn-tab-irregulars" class="grammar-tab-btn px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+                        3. Umlaute & Unregelmäßige (Boss-Level)
+                    </button>
+                </div>
+
+                <!-- TAB 1: Basics -->
+                <div id="tab-basics" class="grammar-tab-content p-6 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Positiv Card -->
+                        <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-200">Stufe 1: Positiv</span>
+                                <span class="text-lg">⚖️</span>
+                            </div>
+                            <h3 class="font-bold text-lg mb-1">Grundform (Basic)</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">Für Dinge, die <strong>gleich</strong> sind.</p>
+                            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 text-sm border border-emerald-100 dark:border-emerald-900/50">
+                                <p class="font-semibold text-emerald-700 dark:text-emerald-400">schnell / teuer / cool</p>
+                                <p class="text-slate-600 dark:text-slate-400 mt-1">„Mein Handy ist <strong>genauso schnell wie</strong> deins.“</p>
+                            </div>
+                        </div>
+
+                        <!-- Komparativ Card -->
+                        <div class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-200 text-indigo-900 dark:bg-indigo-900 dark:text-indigo-200">Stufe 2: Komparativ</span>
+                                <span class="text-lg">📈</span>
+                            </div>
+                            <h3 class="font-bold text-lg mb-1">Adjektiv + <span class="text-indigo-600 dark:text-indigo-400">-er</span></h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">Für Unterschiede zwischen 2 Dingen.</p>
+                            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 text-sm border border-indigo-100 dark:border-indigo-900/50">
+                                <p class="font-semibold text-indigo-700 dark:text-indigo-400">schnell<u>er</u> / teur<u>er</u>* / cool<u>er</u></p>
+                                <p class="text-slate-600 dark:text-slate-400 mt-1">„Ein Gaming-PC ist <strong>schneller als</strong> ein Laptop.“</p>
+                                <p class="text-[11px] text-slate-400 mt-1">*Bei -el / -er fällt das 'e' weg: dunkel → dunkler, teuer → teurer.</p>
+                            </div>
+                        </div>
+
+                        <!-- Superlativ Card -->
+                        <div class="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800/60">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-200 text-purple-900 dark:bg-purple-900 dark:text-purple-200">Stufe 3: Superlativ</span>
+                                <span class="text-lg">👑</span>
+                            </div>
+                            <h3 class="font-bold text-lg mb-1"><span class="text-purple-600 dark:text-purple-400">am</span> ...-<span class="text-purple-600 dark:text-purple-400">(e)sten</span></h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">Das Maximum (Nummer 1).</p>
+                            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 text-sm border border-purple-100 dark:border-purple-900/50">
+                                <p class="font-semibold text-purple-700 dark:text-purple-400">am schnell<u>sten</u> / am cool<u>sten</u></p>
+                                <p class="text-slate-600 dark:text-slate-400 mt-1">„Dieses Game ist <strong>am besten</strong>!“</p>
+                                <p class="text-[11px] text-slate-400 mt-1">Vor einem Nomen: <strong>der/die/das</strong> schnell<u>ste</u> PC.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Special Ending Note -->
+                    <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-start gap-3">
+                        <span class="text-xl">💡</span>
+                        <div class="text-sm">
+                            <p class="font-bold text-amber-900 dark:text-amber-300">Wann braucht man <code class="px-1.5 py-0.5 bg-amber-200/70 dark:bg-amber-900 rounded">-esten</code> im Superlativ?</p>
+                            <p class="text-amber-800 dark:text-amber-200/90 mt-0.5">
+                                Endet das Adjektiv auf <strong>-d, -t, -s, -ß, -sch, -x, -z</strong>, schieben wir ein <strong>„e“</strong> ein, damit man es aussprechen kann: <br>
+                                <em>laut → am laut<strong>esten</strong></em> | <em>heiß → am heiß<strong>esten</strong></em> | <em>kurz → am kürz<strong>esten</strong></em>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: als vs wie -->
+                <div id="tab-als-wie" class="grammar-tab-content hidden p-6 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border-2 border-emerald-400/60">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-emerald-500 text-white font-extrabold flex items-center justify-center text-lg">=</span>
+                                <div>
+                                    <h3 class="font-extrabold text-xl text-emerald-800 dark:text-emerald-300">(genauso / so) + Positiv + WIE</h3>
+                                    <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Gleichheit (Equality)</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                                <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900">✅ „Berlin ist <strong>so groß wie</strong> Madrid.“ (50/50)</li>
+                                <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900">✅ „Ich bin <strong>genauso alt wie</strong> du.“ (Beide 16!)</li>
+                                <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900">✅ „Der Film war <strong>nicht so spannend wie</strong> das Buch.“</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border-2 border-rose-400/60">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-rose-500 text-white font-extrabold flex items-center justify-center text-lg">≠</span>
+                                <div>
+                                    <h3 class="font-extrabold text-xl text-rose-800 dark:text-rose-300">Komparativ (-er) + ALS</h3>
+                                    <p class="text-xs font-semibold text-rose-600 dark:text-rose-400">Ungleichheit (Inequality)</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                                <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900">✅ „TikTok ist <strong>schneller als</strong> YouTube.“</li>
+                                <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900">✅ „Mein Bruder ist <strong>größer als</strong> ich.“</li>
+                                <li class="p-2.5 rounded-xl bg-white dark:bg-slate-900">🚫 <span class="line-through text-rose-500">„besser wie“</span> → Immer <strong>„besser als“</strong>!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Umlauts & Irregulars (Flip Cards) -->
+                <div id="tab-irregulars" class="grammar-tab-content hidden p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
+                            <strong>Klicke auf eine Karte</strong>, um die Komparativ- und Superlativ-Formen aufzudecken! Kurze Wörter mit <strong>a, o, u</strong> bekommen oft einen Umlaut (<strong>ä, ö, ü</strong>).
+                        </p>
+                        <button onclick="flipAllCards()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 transition">
+                            Alle Karten umdrehen 🔄
+                        </button>
+                    </div>
+                    <div id="irregular-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                        <!-- Flip cards injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: CONTROLLED PRACTICE (STUFE 1: DRILL)           -->
+        <!-- ========================================================= -->
+        <section id="controlled" class="scroll-mt-32 space-y-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Stufe 2 • Controlled Practice</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">Formen-Training & Speed-Quiz 💪</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Tipp: Unten am Bildschirm findest du eine Leiste für <strong>ä, ö, ü, ß</strong>!</p>
+            </div>
+
+            <!-- EXERCISE 1A: Forms Matrix -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="font-bold text-lg sm:text-xl">Übung 1A: Die Formen-Matrix (10 Verben/Adjektive)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ergänze die fehlenden Formen. Vergiss beim Superlativ nicht das <strong>„am“</strong> (z. B. <em>am schnellsten</em>).</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="checkMatrix()" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">Prüfen ✓</button>
+                        <button onclick="resetMatrix()" class="px-3 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">Reset</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase text-slate-500 dark:text-slate-400">
+                                <th class="py-3 px-3">Positiv</th>
+                                <th class="py-3 px-3">Komparativ</th>
+                                <th class="py-3 px-3">Superlativ (mit <em>am</em>)</th>
+                                <th class="py-3 px-3 w-12 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrix-tbody" class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="matrix-feedback" class="mt-4 text-sm font-semibold hidden"></div>
+            </div>
+
+            <!-- EXERCISE 1B: als oder wie? Rapid-Fire -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="font-bold text-lg sm:text-xl">Übung 1B: Speed-Check – <span class="text-rose-500">als</span> oder <span class="text-emerald-500">wie</span>? (10 Sätze)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Klicke auf das richtige Wort. Du bekommst sofort Feedback!</p>
+                    </div>
+                    <button onclick="resetAlsWie()" class="px-3 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">Neu starten 🔄</button>
+                </div>
+
+                <div id="als-wie-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Items injected by JS -->
+                </div>
+            </div>
+
+            <!-- EXERCISE 1C: Gap-Fill Context Sentences -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="font-bold text-lg sm:text-xl">Übung 1C: Lückentext – Gaming, Musik & Schule (10 Sätze)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Setze das Adjektiv in der richtigen Form ein (Positiv, Komparativ oder Superlativ).</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="checkGapFill()" class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">Alle prüfen ✓</button>
+                        <button onclick="revealGapFill()" class="px-3 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 hover:bg-amber-200 transition">Lösungen zeigen</button>
+                    </div>
+                </div>
+
+                <div id="gapfill-list" class="space-y-3">
+                    <!-- Sentences injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: SEMI-CONTROLLED PRACTICE                       -->
+        <!-- ========================================================= -->
+        <section id="semi-controlled" class="scroll-mt-32 space-y-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Stufe 3 • Semi-Controlled Practice</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">Tech-Showdown, Satzbau & Error Hunter 🕵️‍♂️</h2>
+            </div>
+
+            <!-- EXERCISE 2A: Gadget Showdown -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+                <div>
+                    <h3 class="font-bold text-lg sm:text-xl">Übung 2A: Smartphone-Showdown (Daten vergleichen) 📱</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Schau dir die Specs der drei Smartphones an und vervollständige die Sätze darunter.</p>
+                </div>
+
+                <!-- 3 Phone Comparison Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-display font-extrabold text-base">Nova X1</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200 font-bold">Budget King</span>
+                        </div>
+                        <ul class="text-xs sm:text-sm space-y-1.5 text-slate-600 dark:text-slate-300">
+                            <li>💶 Preis: <strong>399 €</strong></li>
+                            <li>🔋 Akku: <strong>28 Stunden</strong></li>
+                            <li>📸 Kamera: <strong>⭐⭐⭐ (Gut)</strong></li>
+                            <li>⚖️ Gewicht: <strong>175 g</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-display font-extrabold text-base">Pulse Pro 16</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200 font-bold">Allrounder</span>
+                        </div>
+                        <ul class="text-xs sm:text-sm space-y-1.5 text-slate-600 dark:text-slate-300">
+                            <li>💶 Preis: <strong>899 €</strong></li>
+                            <li>🔋 Akku: <strong>28 Stunden</strong></li>
+                            <li>📸 Kamera: <strong>⭐⭐⭐⭐ (Sehr gut)</strong></li>
+                            <li>⚖️ Gewicht: <strong>190 g</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-purple-50/60 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-display font-extrabold text-base">Titan Ultra</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 font-bold">Flagship</span>
+                        </div>
+                        <ul class="text-xs sm:text-sm space-y-1.5 text-slate-600 dark:text-slate-300">
+                            <li>💶 Preis: <strong>1.299 €</strong></li>
+                            <li>🔋 Akku: <strong>36 Stunden</strong></li>
+                            <li>📸 Kamera: <strong>⭐⭐⭐⭐⭐ (Top!)</strong></li>
+                            <li>⚖️ Gewicht: <strong>225 g</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Showdown Questions -->
+                <div id="showdown-questions" class="space-y-3">
+                    <!-- Injected by JS -->
+                </div>
+                <div class="flex justify-end">
+                    <button onclick="checkShowdown()" class="px-5 py-2.5 rounded-2xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">Vergleich prüfen ✓</button>
+                </div>
+            </div>
+
+            <!-- EXERCISE 2B: Word Order Jumble -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+                <div>
+                    <h3 class="font-bold text-lg sm:text-xl">Übung 2B: Satzbau-Puzzle 🧩</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Klicke die Wörter in der richtigen Reihenfolge an, um einen korrekten deutschen Satz zu bauen.</p>
+                </div>
+
+                <div id="jumble-container" class="space-y-4">
+                    <!-- Jumbles injected by JS -->
+                </div>
+            </div>
+
+            <!-- EXERCISE 2C: Error Hunter ("Finde den Fehler!") -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+                <div>
+                    <h3 class="font-bold text-lg sm:text-xl">Übung 2C: Error Hunter – „Finde den Fehler!“ 🚨</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">In jedem Satz steckt ein typischer Fehler. Klicke auf das falsche Wort und wähle die Korrektur!</p>
+                </div>
+
+                <div id="error-hunter-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Error cards injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: FREER PRACTICE (DEIN HOT TAKE & PRODUCTION)    -->
+        <!-- ========================================================= -->
+        <section id="freer" class="scroll-mt-32 space-y-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Stufe 4 • Freer Production</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">Dein Take & Unpopular Opinions 🎙️🔥</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Jetzt bist du dran! Schreib deinen eigenen Kommentar oder bereite ein Mini-Statement vor.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left Column: Prompt Generator & Redemittel -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="p-5 rounded-3xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white shadow-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Themen-Generator</span>
+                            <button onclick="nextTopicPrompt()" class="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">Neues Thema 🎲</button>
+                        </div>
+                        <p id="topic-prompt-title" class="font-display font-extrabold text-lg text-amber-300 mb-2">Musik: Spotify vs. Konzerte</p>
+                        <p id="topic-prompt-desc" class="text-sm text-slate-200 leading-relaxed">
+                            Vergleiche Musik hören auf Spotify mit einem Live-Konzert. Was ist teurer, was ist emotionaler, was ist am besten?
+                        </p>
+                    </div>
+
+                    <!-- Redemittel (Useful Chunks) -->
+                    <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                        <h4 class="font-bold text-sm uppercase tracking-wider text-indigo-600 dark:text-indigo-400">💬 Nützliche Redemittel (Chunks)</h4>
+                        <ul class="text-xs sm:text-sm space-y-2 text-slate-700 dark:text-slate-300">
+                            <li class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">• <em>Meiner Meinung nach ist ... viel besser als ...</em></li>
+                            <li class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">• <em>Ich finde, dass ... genauso cool ist wie ...</em></li>
+                            <li class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">• <em>Am liebsten mag ich ..., weil ...</em></li>
+                            <li class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70">• <em>Auf der einen Seite ist ... teurer als ..., aber ...</em></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Writing Pad with Live Grammar Detector -->
+                <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-bold text-lg">Dein Kommentar (4–6 Sätze)</h3>
+                            <span id="word-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0 Wörter</span>
+                        </div>
+                        <textarea id="freer-textarea" rows="6" oninput="analyzeFreerText()" placeholder="Schreib hier deine Meinung auf Deutsch... (z. B. Meiner Meinung nach sind Live-Konzerte viel spannender als Spotify, weil die Atmosphäre am besten ist...)" class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm sm:text-base transition"></textarea>
+                    </div>
+
+                    <!-- Real-time Mission Checklist -->
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 space-y-3">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">🎯 Live-Grammatik-Check (Automatische Erkennung):</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                            <div id="chk-als" class="flex items-center gap-2 p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <span class="status-dot">⬜</span> <span>Vergleich mit <strong>„als“</strong> benutzt</span>
+                            </div>
+                            <div id="chk-wie" class="flex items-center gap-2 p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <span class="status-dot">⬜</span> <span>Gleichheit mit <strong>„wie“</strong> benutzt</span>
+                            </div>
+                            <div id="chk-komp" class="flex items-center gap-2 p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <span class="status-dot">⬜</span> <span>Mindestens ein <strong>Komparativ (-er)</strong></span>
+                            </div>
+                            <div id="chk-sup" class="flex items-center gap-2 p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                                <span class="status-dot">⬜</span> <span>Mindestens ein <strong>Superlativ (am ...-sten)</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                            <button onclick="copyFreerText()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition">Text kopieren 📋</button>
+                            <button onclick="claimFreerXP()" id="btn-claim-freer" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                                Aufgabe abschließen (+50 XP) 🎉
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roleplay Speaking Extension Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                <div class="p-5 rounded-3xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+                    <span class="text-xs font-bold uppercase text-amber-700 dark:text-amber-400">🗣️ Partner-Talk / Roleplay A</span>
+                    <h4 class="font-bold text-base mt-1">Tech-Reviewer auf YouTube</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                        Stell dir vor, du testest zwei Games oder Apps. Erkläre in 45 Sekunden: Was läuft flüssiger? Welche Grafik ist besser? Welches Spiel macht am meisten Spaß?
+                    </p>
+                </div>
+                <div class="p-5 rounded-3xl bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60">
+                    <span class="text-xs font-bold uppercase text-indigo-700 dark:text-indigo-400">🗣️ Partner-Talk / Roleplay B</span>
+                    <h4 class="font-bold text-base mt-1">Klassenfahrt-Planung</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
+                        Ihr plant eine Klassenfahrt: <strong>Berlin vs. Berge (Österreich)</strong>. Diskutiert: Wo ist es interessanter? Wo ist es günstiger? Wo ist das Essen am besten?
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Umlaut Helper Bar (Sticky Bottom) -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-panel bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 shadow-xl rounded-full px-4 py-2 flex items-center gap-2">
+        <span class="text-xs font-bold text-slate-500 dark:text-slate-400 hidden sm:inline mr-1">Umlaut-Helper:</span>
+        <button type="button" onmousedown="insertUmlaut(event, 'ä')" class="w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 dark:hover:bg-indigo-600 font-bold text-sm transition">ä</button>
+        <button type="button" onmousedown="insertUmlaut(event, 'ö')" class="w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 dark:hover:bg-indigo-600 font-bold text-sm transition">ö</button>
+        <button type="button" onmousedown="insertUmlaut(event, 'ü')" class="w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 dark:hover:bg-indigo-600 font-bold text-sm transition">ü</button>
+        <button type="button" onmousedown="insertUmlaut(event, 'ß')" class="w-9 h-9 rounded-full bg-indigo-50 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 dark:hover:bg-indigo-600 font-bold text-sm transition">ß</button>
+        <div class="h-5 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+        <button type="button" onmousedown="insertUmlaut(event, 'Ä')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 dark:hover:bg-indigo-600 font-bold text-sm transition">Ä</button>
+        <button type="button" onmousedown="insertUmlaut(event, 'Ö')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 dark:hover:bg-indigo-600 font-bold text-sm transition">Ö</button>
+        <button type="button" onmousedown="insertUmlaut(event, 'Ü')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 dark:hover:bg-indigo-600 font-bold text-sm transition">Ü</button>
+    </div>
+
+    <!-- Custom Toast Notification Box (No alert() used!) -->
+    <div id="toast-box" class="fixed top-24 right-4 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-2">
+        <div id="toast-content" class="px-4 py-3 rounded-2xl shadow-lg font-semibold text-sm bg-slate-900 text-white dark:bg-white dark:text-slate-900 flex items-center gap-2">
+            <span id="toast-icon">✨</span>
+            <span id="toast-msg">Nachricht</span>
+        </div>
+    </div>
+
+    <!-- Teacher's Methodological Guide & Answer Key Modal -->
+    <div id="teacher-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Lehrerhandreichung & Methodik</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold">Unterrichtsplanung (60–90 Min.)</h3>
+                </div>
+                <button onclick="toggleTeacherModal(false)" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 flex items-center justify-center font-bold">✕</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+                    <h4 class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">🎯 Lernziele (Can-Do Statements)</h4>
+                    <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300 text-xs">
+                        <li>SuS können Personen, Medien und Produkte mittels Positiv (<em>so ... wie</em>) und Komparativ (<em>-er + als</em>) vergleichen.</li>
+                        <li>SuS beherrschen den prädikativen Superlativ (<em>am ...-sten</em>) sowie unregelmäßige Steigerungsformen (<em>gut, viel, gern, hoch, nah</em>).</li>
+                        <li>SuS vermeiden typische Interferenzfehler (z. B. <em>besser wie</em>, <em>mehr gut</em>).</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
+                    <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-1">⏱️ Phasenmodell (PPP-Ansatz)</h4>
+                    <ul class="space-y-1 text-slate-600 dark:text-slate-300 text-xs">
+                        <li><strong>0. Lead-in (10 Min.):</strong> Vibe-Check Polls im Plenum besprechen.</li>
+                        <li><strong>1. Presentation (15 Min.):</strong> Induktive Regelentdeckung über Tabs & Flip-Cards.</li>
+                        <li><strong>2. Controlled (20 Min.):</strong> Übungen 1A–1C (Einzelarbeit + Peer-Check).</li>
+                        <li><strong>3. Semi-Controlled (20 Min.):</strong> Gadget-Showdown & Error Hunter.</li>
+                        <li><strong>4. Freer Production (20 Min.):</strong> Hot Take verfassen + Partner-Roleplay.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs space-y-2">
+                <h4 class="font-bold text-amber-900 dark:text-amber-300 text-sm">🔑 Lösungsschlüssel (Kompakt)</h4>
+                <p><strong>1A Matrix:</strong> schnell – schneller – am schnellsten | teuer – teurer – am teuersten | alt – älter – am ältesten | kalt – kälter – am kältesten | gut – besser – am besten | viel – mehr – am meisten | gern – lieber – am liebsten | hoch – höher – am höchsten | groß – größer – am größten | kurz – kürzer – am kürzesten.</p>
+                <p><strong>1B als/wie:</strong> 1. als, 2. wie, 3. als, 4. wie, 5. als, 6. als, 7. wie, 8. als, 9. wie, 10. als.</p>
+                <p><strong>1C Lückentext:</strong> 1. schneller, 2. am besten, 3. länger, 4. so spannend wie, 5. teurer, 6. am liebsten, 7. größer, 8. am lautesten, 9. mehr, 10. höher.</p>
+                <p><strong>2A Showdown:</strong> 1. günstiger / billiger, 2. genauso lange wie, 3. am besten, 4. schwerer.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // STATE & THEME INITIALIZATION
+        // ==========================================
+        let currentXP = 0;
+        const maxXP = 410; // Total achievable XP across tasks
+        let lastFocusedInput = null;
+        const completedItems = new Set();
+
+        document.getElementById('xp-max').textContent = maxXP;
+
+        // Track active input/textarea for the Umlaut Helper bar
+        document.addEventListener('focusin', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                lastFocusedInput = e.target;
+            }
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            themeIcon.textContent = isDark ? '☀️' : '🌙';
+        });
+
+        function showToast(msg, icon = '✨') {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            box.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-2');
+            }, 2600);
+        }
+
+        function addXP(id, points) {
+            if (!completedItems.has(id)) {
+                completedItems.add(id);
+                currentXP = Math.min(maxXP, currentXP + points);
+                document.getElementById('xp-score').textContent = currentXP;
+                const pct = Math.round((currentXP / maxXP) * 100);
+                document.getElementById('global-progress-bar').style.width = pct + '%';
+                document.getElementById('global-progress-text').textContent = pct + '%';
+            }
+        }
+
+        function insertUmlaut(e, char) {
+            e.preventDefault();
+            if (!lastFocusedInput) {
+                showToast('Klicke zuerst in ein Textfeld!', '👆');
+                return;
+            }
+            const start = lastFocusedInput.selectionStart;
+            const end = lastFocusedInput.selectionEnd;
+            const val = lastFocusedInput.value;
+            lastFocusedInput.value = val.substring(0, start) + char + val.substring(end);
+            lastFocusedInput.selectionStart = lastFocusedInput.selectionEnd = start + 1;
+            lastFocusedInput.focus();
+            lastFocusedInput.dispatchEvent(new Event('input'));
+        }
+
+        function toggleTeacherModal(show) {
+            const modal = document.getElementById('teacher-modal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        // ==========================================
+        // SECTION 0: WARM-UP POLLS
+        // ==========================================
+        const pollsData = [
+            {
+                id: 'poll1',
+                title: '📱 TikTok vs. YouTube',
+                optA: 'TikTok ist unterhaltsamer als YouTube',
+                optB: 'YouTube ist genauso cool wie TikTok',
+                feedback: 'Super! Beachte: „unterhaltsamer ALS“ (Unterschied) vs. „genauso cool WIE“ (Gleichheit).'
+            },
+            {
+                id: 'poll2',
+                title: '🎧 Musik-Vibe',
+                optA: 'Deutschrap ist besser als Pop-Musik',
+                optB: 'Pop-Musik macht am meisten Spaß',
+                feedback: 'Nice! „besser als“ ist unregelmäßig (gut → besser), „am meisten“ kommt von „viel“.'
+            },
+            {
+                id: 'poll3',
+                title: '🏫 Schulalltag',
+                optA: 'Online-Unterricht ist entspannter als Schule',
+                optB: 'In der Klasse lernt man am besten',
+                feedback: 'Stimmt! Nach dem Komparativ („entspannter“) steht immer „als“!'
+            }
+        ];
+
+        function renderPolls() {
+            const container = document.getElementById('poll-container');
+            container.innerHTML = pollsData.map(p => `
+                <div class="p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex flex-col justify-between space-y-3">
+                    <h3 class="font-bold text-base">${p.title}</h3>
+                    <div class="space-y-2">
+                        <button onclick="votePoll('${p.id}', this)" class="w-full text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/25 text-xs sm:text-sm font-medium transition border border-white/15">
+                            👉 ${p.optA}
+                        </button>
+                        <button onclick="votePoll('${p.id}', this)" class="w-full text-left p-2.5 rounded-xl bg-white/10 hover:bg-white/25 text-xs sm:text-sm font-medium transition border border-white/15">
+                            👉 ${p.optB}
+                        </button>
+                    </div>
+                    <p id="${p.id}-fb" class="hidden text-xs text-emerald-200 bg-emerald-950/50 p-2 rounded-xl animate-pop">${p.feedback}</p>
+                </div>
+            `).join('');
+        }
+
+        function votePoll(id, btn) {
+            const parent = btn.parentElement;
+            parent.querySelectorAll('button').forEach(b => b.classList.remove('bg-emerald-500', 'text-white', 'font-bold'));
+            btn.classList.add('bg-emerald-500', 'text-white', 'font-bold');
+            document.getElementById(`${id}-fb`).classList.remove('hidden');
+            addXP(id, 5);
+        }
+
+        // ==========================================
+        // SECTION 1: GRAMMAR TABS & FLIP CARDS
+        // ==========================================
+        function switchGrammarTab(tabId) {
+            document.querySelectorAll('.grammar-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.grammar-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        }
+
+        const irregularCardsData = [
+            { pos: 'gut 👍', komp: 'besser', sup: 'am besten', note: 'Komplett unregelmäßig!' },
+            { pos: 'viel 📦', komp: 'mehr', sup: 'am meisten', note: 'Komplett unregelmäßig!' },
+            { pos: 'gern ❤️', komp: 'lieber', sup: 'am liebsten', note: 'Für Vorlieben / Hobbys' },
+            { pos: 'hoch 🏔️', komp: 'höher', sup: 'am höchsten', note: 'Ohne „c“ im Komparativ!' },
+            { pos: 'nah 📍', komp: 'näher', sup: 'am nächsten', note: 'Mit „ch“ im Superlativ!' },
+            { pos: 'alt 👵', komp: 'älter', sup: 'am ältesten', note: 'Umlaut a → ä + -esten' },
+            { pos: 'groß 🦒', komp: 'größer', sup: 'am größten', note: 'Umlaut o → ö' },
+            { pos: 'jung 🧒', komp: 'jünger', sup: 'am jüngsten', note: 'Umlaut u → ü' }
+        ];
+
+        function renderIrregularCards() {
+            const grid = document.getElementById('irregular-cards-grid');
+            grid.innerHTML = irregularCardsData.map((c, idx) => `
+                <div onclick="this.classList.toggle('flipped'); addXP('card-${idx}', 2)" class="flip-card cursor-pointer h-32 perspective">
+                    <div class="flip-card-inner relative w-full h-full">
+                        <!-- Front -->
+                        <div class="flip-card-front absolute inset-0 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-800/80 border border-slate-300 dark:border-slate-700 p-4 flex flex-col items-center justify-center text-center shadow-sm">
+                            <span class="text-xs uppercase font-bold text-slate-400 mb-1">Positiv</span>
+                            <span class="font-display font-extrabold text-lg">${c.pos}</span>
+                            <span class="text-[11px] text-indigo-600 dark:text-indigo-400 mt-2">Tippen zum Umdrehen ↻</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back absolute inset-0 rounded-2xl bg-indigo-600 text-white p-3.5 flex flex-col items-center justify-center text-center shadow-md">
+                            <p class="font-bold text-sm sm:text-base">${c.komp}</p>
+                            <p class="font-extrabold text-sm sm:text-base text-amber-300">${c.sup}</p>
+                            <p class="text-[10px] text-indigo-100 mt-1.5 leading-tight">${c.note}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function flipAllCards() {
+            const cards = document.querySelectorAll('.flip-card');
+            const anyUnflipped = Array.from(cards).some(c => !c.classList.contains('flipped'));
+            cards.forEach(c => {
+                if (anyUnflipped) c.classList.add('flipped');
+                else c.classList.remove('flipped');
+            });
+        }
+
+        // ==========================================
+        // EXERCISE 1A: FORMS MATRIX
+        // ==========================================
+        const matrixData = [
+            { pos: 'schnell', komp: 'schneller', sup: 'am schnellsten', given: 'pos' },
+            { pos: 'teuer', komp: 'teurer', sup: 'am teuersten', given: 'pos' },
+            { pos: 'alt', komp: 'älter', sup: 'am ältesten', given: 'pos' },
+            { pos: 'kalt', komp: 'kälter', sup: 'am kältesten', given: 'komp' },
+            { pos: 'gut', komp: 'besser', sup: 'am besten', given: 'pos' },
+            { pos: 'viel', komp: 'mehr', sup: 'am meisten', given: 'pos' },
+            { pos: 'gern', komp: 'lieber', sup: 'am liebsten', given: 'pos' },
+            { pos: 'hoch', komp: 'höher', sup: 'am höchsten', given: 'pos' },
+            { pos: 'groß', komp: 'größer', sup: 'am größten', given: 'sup' },
+            { pos: 'kurz', komp: 'kürzer', sup: 'am kürzesten', given: 'pos' }
+        ];
+
+        function renderMatrix() {
+            const tbody = document.getElementById('matrix-tbody');
+            tbody.innerHTML = matrixData.map((row, idx) => {
+                const posCell = row.given === 'pos'
+                    ? `<span class="font-bold text-slate-800 dark:text-slate-100">${row.pos}</span>`
+                    : `<input type="text" data-row="${idx}" data-col="pos" placeholder="..." class="matrix-input w-full max-w-[140px] px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">`;
+
+                const kompCell = row.given === 'komp'
+                    ? `<span class="font-bold text-slate-800 dark:text-slate-100">${row.komp}</span>`
+                    : `<input type="text" data-row="${idx}" data-col="komp" placeholder="..." class="matrix-input w-full max-w-[150px] px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">`;
+
+                const supCell = row.given === 'sup'
+                    ? `<span class="font-bold text-slate-800 dark:text-slate-100">${row.sup}</span>`
+                    : `<input type="text" data-row="${idx}" data-col="sup" placeholder="am ..." class="matrix-input w-full max-w-[175px] px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">`;
+
+                return `
+                    <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition">
+                        <td class="py-2.5 px-3">${posCell}</td>
+                        <td class="py-2.5 px-3">${kompCell}</td>
+                        <td class="py-2.5 px-3">${supCell}</td>
+                        <td id="matrix-status-${idx}" class="py-2.5 px-3 text-center text-base">⚪</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function checkMatrix() {
+            let correctRows = 0;
+            matrixData.forEach((row, idx) => {
+                const inputs = document.querySelectorAll(`.matrix-input[data-row="${idx}"]`);
+                let rowOk = true;
+                inputs.forEach(inp => {
+                    const col = inp.dataset.col;
+                    const userVal = inp.value.trim().toLowerCase();
+                    const expected = row[col].toLowerCase();
+                    if (userVal === expected) {
+                        inp.classList.remove('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+                        inp.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
+                    } else {
+                        rowOk = false;
+                        inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
+                        inp.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+                    }
+                });
+                const statusEl = document.getElementById(`matrix-status-${idx}`);
+                if (rowOk) {
+                    statusEl.textContent = '✅';
+                    correctRows++;
+                    addXP(`matrix-${idx}`, 10);
+                } else {
+                    statusEl.textContent = '❌';
+                }
+            });
+
+            const fb = document.getElementById('matrix-feedback');
+            fb.classList.remove('hidden');
+            if (correctRows === matrixData.length) {
+                fb.className = 'mt-4 p-3 rounded-2xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 text-sm font-bold';
+                fb.textContent = '🎉 Perfekt! Alle 10 Zeilen sind komplett richtig!';
+                showToast('Matrix gemeistert! +100 XP', '🏆');
+            } else {
+                fb.className = 'mt-4 p-3 rounded-2xl bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 text-sm font-semibold';
+                fb.textContent = `${correctRows} von ${matrixData.length} Zeilen sind komplett richtig. Korrigiere die rot markierten Felder!`;
+            }
+        }
+
+        function resetMatrix() {
+            renderMatrix();
+            document.getElementById('matrix-feedback').classList.add('hidden');
+        }
+
+        // ==========================================
+        // EXERCISE 1B: ALS ODER WIE?
+        // ==========================================
+        const alsWieData = [
+            { before: 'Mein neuer Laptop ist viel schneller', after: 'mein alter.', ans: 'als', why: 'Komparativ („schneller“) → als' },
+            { before: 'Heute ist es genauso warm', after: 'gestern.', ans: 'wie', why: 'Gleichheit („genauso warm“) → wie' },
+            { before: 'In der Stadt ist das Leben teurer', after: 'auf dem Land.', ans: 'als', why: 'Komparativ („teurer“) → als' },
+            { before: 'Ich bin nicht so groß', after: 'mein älterer Bruder.', ans: 'wie', why: 'Positiv („so groß“) → wie' },
+            { before: 'Mathe finde ich schwieriger', after: 'Englisch.', ans: 'als', why: 'Komparativ („schwieriger“) → als' },
+            { before: 'Der zweite Teil vom Film war besser', after: 'der erste.', ans: 'als', why: 'Komparativ („besser“) → als' },
+            { before: 'Seine neuen Sneaker sehen genauso fresh aus', after: 'meine.', ans: 'wie', why: 'Positiv („genauso fresh“) → wie' },
+            { before: 'Im Winter wird es früher dunkel', after: 'im Sommer.', ans: 'als', why: 'Komparativ („früher“) → als' },
+            { before: 'Kannst du so schnell schwimmen', after: 'ein Delfin?', ans: 'wie', why: 'Positiv („so schnell“) → wie' },
+            { before: 'Ein E-Bike fährt schneller', after: 'ein normales Fahrrad.', ans: 'als', why: 'Komparativ („schneller“) → als' }
+        ];
+
+        function renderAlsWie() {
+            const list = document.getElementById('als-wie-list');
+            list.innerHTML = alsWieData.map((item, idx) => `
+                <div id="aw-card-${idx}" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 flex flex-col justify-between gap-2.5">
+                    <p class="text-sm font-medium leading-relaxed">
+                        <span class="text-slate-400 font-bold mr-1">${idx + 1}.</span>
+                        ${item.before}
+                        <span id="aw-slot-${idx}" class="inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-slate-200 dark:bg-slate-700 font-bold text-xs">___</span>
+                        ${item.after}
+                    </p>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex gap-2">
+                            <button onclick="answerAlsWie(${idx}, 'als')" class="px-3.5 py-1 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-rose-500 transition">als</button>
+                            <button onclick="answerAlsWie(${idx}, 'wie')" class="px-3.5 py-1 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-emerald-500 transition">wie</button>
+                        </div>
+                        <span id="aw-fb-${idx}" class="text-[11px] font-semibold"></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function answerAlsWie(idx, choice) {
+            const item = alsWieData[idx];
+            const slot = document.getElementById(`aw-slot-${idx}`);
+            const fb = document.getElementById(`aw-fb-${idx}`);
+            const card = document.getElementById(`aw-card-${idx}`);
+
+            slot.textContent = choice;
+            if (choice === item.ans) {
+                slot.className = 'inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-emerald-500 text-white font-bold text-xs';
+                card.classList.remove('border-rose-400');
+                card.classList.add('border-emerald-500');
+                fb.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400';
+                fb.textContent = '✓ ' + item.why;
+                addXP(`aw-${idx}`, 5);
+            } else {
+                slot.className = 'inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-rose-500 text-white font-bold text-xs';
+                card.classList.remove('border-emerald-500');
+                card.classList.add('border-rose-400');
+                fb.className = 'text-[11px] font-semibold text-rose-600 dark:text-rose-400';
+                fb.textContent = '✗ Schau auf das Adjektiv davor!';
+            }
+        }
+
+        function resetAlsWie() {
+            renderAlsWie();
+        }
+
+        // ==========================================
+        // EXERCISE 1C: GAP-FILL CONTEXT SENTENCES
+        // ==========================================
+        const gapFillData = [
+            { pre: '1. Meine Internetverbindung ist heute', post: 'als gestern. (schnell)', ans: ['schneller'] },
+            { pre: '2. Welches Game spielst du', post: '? (gern)', ans: ['am liebsten'] },
+            { pre: '3. Der neue Akku hält zwei Stunden', post: 'als der alte. (lang)', ans: ['länger'] },
+            { pre: '4. Die Serie war leider nicht', post: 'ich dachte. (spannend)', ans: ['so spannend wie', 'genauso spannend wie'] },
+            { pre: '5. Konzerttickets sind dieses Jahr viel', post: 'als letztes Jahr. (teuer)', ans: ['teurer'] },
+            { pre: '6. Von allen Fächern finde ich Kunst', post: '. (gut)', ans: ['am besten'] },
+            { pre: '7. Berlin hat mehr Einwohner und ist', post: 'als München. (groß)', ans: ['größer'] },
+            { pre: '8. Auf dem Festival war die Musik', post: '. (laut)', ans: ['am lautesten'] },
+            { pre: '9. Ich habe jetzt', post: 'Follower auf Instagram als letztes Monat. (viel)', ans: ['mehr'] },
+            { pre: '10. Die Zugspitze ist', post: 'als alle anderen Berge in Deutschland. (hoch)', ans: ['höher'] }
+        ];
+
+        function renderGapFill() {
+            const list = document.getElementById('gapfill-list');
+            list.innerHTML = gapFillData.map((g, idx) => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-2 text-sm">
+                    <span>${g.pre}</span>
+                    <input type="text" id="gf-input-${idx}" placeholder="..." class="px-3 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold text-indigo-600 dark:text-indigo-400 focus:ring-2 focus:ring-indigo-500 outline-none w-44">
+                    <span>${g.post}</span>
+                    <span id="gf-status-${idx}" class="ml-auto text-xs font-bold"></span>
+                </div>
+            `).join('');
+        }
+
+        function checkGapFill() {
+            let count = 0;
+            gapFillData.forEach((g, idx) => {
+                const inp = document.getElementById(`gf-input-${idx}`);
+                const st = document.getElementById(`gf-status-${idx}`);
+                const val = inp.value.trim().toLowerCase();
+                if (g.ans.includes(val)) {
+                    inp.classList.remove('border-rose-500');
+                    inp.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/30');
+                    st.textContent = '✅ Richtig!';
+                    st.className = 'ml-auto text-xs font-bold text-emerald-600 dark:text-emerald-400';
+                    count++;
+                    addXP(`gf-${idx}`, 8);
+                } else {
+                    inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/30');
+                    inp.classList.add('border-rose-500');
+                    st.textContent = '❌ Nochmal prüfen';
+                    st.className = 'ml-auto text-xs font-bold text-rose-600 dark:text-rose-400';
+                }
+            });
+            if (count === gapFillData.length) {
+                showToast('Alle 10 Lücken perfekt gelöst!', '🔥');
+            }
+        }
+
+        function revealGapFill() {
+            gapFillData.forEach((g, idx) => {
+                const inp = document.getElementById(`gf-input-${idx}`);
+                inp.value = g.ans[0];
+            });
+            checkGapFill();
+        }
+
+        // ==========================================
+        // EXERCISE 2A: SMARTPHONE SHOWDOWN
+        // ==========================================
+        const showdownData = [
+            { text: '1. Das Nova X1 (399 €) ist viel', post: 'als das Titan Ultra (1.299 €). (günstig)', ans: ['günstiger', 'billiger'] },
+            { text: '2. Der Akku vom Nova X1 (28 Std.) hält', post: 'der Akku vom Pulse Pro 16 (28 Std.). (lang)', ans: ['genauso lange wie', 'so lange wie', 'genauso lang wie', 'so lang wie'] },
+            { text: '3. Das Titan Ultra hat 5 Sterne – seine Kamera ist', post: '. (gut)', ans: ['am besten'] },
+            { text: '4. Mit 225 g ist das Titan Ultra', post: 'als das Pulse Pro 16 (190 g). (schwer)', ans: ['schwerer'] }
+        ];
+
+        function renderShowdown() {
+            const container = document.getElementById('showdown-questions');
+            container.innerHTML = showdownData.map((q, idx) => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-2 text-sm">
+                    <span>${q.text}</span>
+                    <input type="text" id="sd-input-${idx}" placeholder="..." class="px-3 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold text-indigo-600 dark:text-indigo-400 focus:ring-2 focus:ring-indigo-500 outline-none w-48">
+                    <span>${q.post}</span>
+                    <span id="sd-status-${idx}" class="ml-auto text-xs font-bold"></span>
+                </div>
+            `).join('');
+        }
+
+        function checkShowdown() {
+            showdownData.forEach((q, idx) => {
+                const inp = document.getElementById(`sd-input-${idx}`);
+                const st = document.getElementById(`sd-status-${idx}`);
+                const val = inp.value.trim().toLowerCase();
+                if (q.ans.includes(val)) {
+                    inp.classList.add('border-emerald-500');
+                    inp.classList.remove('border-rose-500');
+                    st.textContent = '✅ Top!';
+                    st.className = 'ml-auto text-xs font-bold text-emerald-600 dark:text-emerald-400';
+                    addXP(`sd-${idx}`, 10);
+                } else {
+                    inp.classList.add('border-rose-500');
+                    inp.classList.remove('border-emerald-500');
+                    st.textContent = `❌ Tipp: ${q.ans[0]}`;
+                    st.className = 'ml-auto text-xs font-bold text-rose-600 dark:text-rose-400';
+                }
+            });
+        }
+
+        // ==========================================
+        // EXERCISE 2B: WORD ORDER JUMBLE
+        // ==========================================
+        const jumbleData = [
+            {
+                words: ['ist', 'Kopfhörer', 'als', 'Mein', 'teurer', 'deiner.'],
+                solution: 'Mein Kopfhörer ist teurer als deiner.'
+            },
+            {
+                words: ['am', 'Sommer', 'ist', 'Im', 'es', 'heißesten.'],
+                solution: 'Im Sommer ist es am heißesten.'
+            },
+            {
+                words: ['so', 'ist', 'wie', 'Pizza', 'Pasta', 'lecker.'],
+                solution: 'Pizza ist so lecker wie Pasta.'
+            }
+        ];
+
+        const jumbleState = jumbleData.map(j => ({
+            bank: [...j.words].sort(() => Math.random() - 0.5),
+            selected: []
+        }));
+
+        function renderJumbles() {
+            const container = document.getElementById('jumble-container');
+            container.innerHTML = jumbleData.map((j, idx) => {
+                const st = jumbleState[idx];
+                const isSolved = st.selected.join(' ') === j.solution;
+                if (isSolved) addXP(`jumble-${idx}`, 15);
+
+                return `
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border ${isSolved ? 'border-emerald-500' : 'border-slate-200 dark:border-slate-700'} space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-400">Satz ${idx + 1}</span>
+                            <button onclick="resetJumble(${idx})" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Zurücksetzen</button>
+                        </div>
+                        <!-- Target Drop Zone -->
+                        <div class="min-h-[44px] p-2 rounded-xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 flex flex-wrap gap-1.5 items-center">
+                            ${st.selected.length === 0 ? '<span class="text-xs text-slate-400 px-2">Klicke unten auf die Wörter...</span>' : ''}
+                            ${st.selected.map((w, wIdx) => `
+                                <button onclick="unpickWord(${idx}, ${wIdx})" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-semibold shadow-sm hover:bg-indigo-700 transition">
+                                    ${w}
+                                </button>
+                            `).join('')}
+                            ${isSolved ? '<span class="ml-auto text-xs font-bold text-emerald-600 dark:text-emerald-400 px-2">✅ Perfekt!</span>' : ''}
+                        </div>
+                        <!-- Word Bank -->
+                        <div class="flex flex-wrap gap-1.5">
+                            ${st.bank.map((w, bIdx) => `
+                                <button onclick="pickWord(${idx}, ${bIdx})" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-semibold hover:border-indigo-500 transition">
+                                    ${w}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function pickWord(jIdx, bIdx) {
+            const word = jumbleState[jIdx].bank.splice(bIdx, 1)[0];
+            jumbleState[jIdx].selected.push(word);
+            renderJumbles();
+        }
+
+        function unpickWord(jIdx, sIdx) {
+            const word = jumbleState[jIdx].selected.splice(sIdx, 1)[0];
+            jumbleState[jIdx].bank.push(word);
+            renderJumbles();
+        }
+
+        function resetJumble(jIdx) {
+            jumbleState[jIdx].bank = [...jumbleData[jIdx].words].sort(() => Math.random() - 0.5);
+            jumbleState[jIdx].selected = [];
+            renderJumbles();
+        }
+
+        // ==========================================
+        // EXERCISE 2C: ERROR HUNTER
+        // ==========================================
+        const errorHunterData = [
+            {
+                sentence: ['Dieses', 'Spiel', 'ist', 'viel', 'besser', 'wie', 'das', 'andere.'],
+                wrongIdx: 5,
+                fix: 'als',
+                explanation: 'Nach dem Komparativ („besser“) steht immer „als“, niemals „wie“!'
+            },
+            {
+                sentence: ['Mein', 'Bruder', 'ist', 'mehr', 'groß', 'als', 'ich.'],
+                wrongIdx: 3,
+                fix: 'größer (ohne „mehr“)',
+                explanation: 'Im Deutschen bilden wir den Komparativ mit „-er“ (+ Umlaut), nicht mit „mehr“!'
+            },
+            {
+                sentence: ['Von', 'allen', 'Pizzen', 'schmeckt', 'Salami', 'am', 'gutesten.'],
+                wrongIdx: 6,
+                fix: 'am besten',
+                explanation: '„gut“ ist unregelmäßig: gut → besser → am besten!'
+            },
+            {
+                sentence: ['Der', 'Mount', 'Everest', 'ist', 'höcher', 'als', 'die', 'Zugspitze.'],
+                wrongIdx: 4,
+                fix: 'höher',
+                explanation: 'Bei „hoch“ fällt das „c“ im Komparativ weg: hoch → höher!'
+            },
+            {
+                sentence: ['Heute', 'ist', 'es', 'genauso', 'kälter', 'wie', 'gestern.'],
+                wrongIdx: 4,
+                fix: 'kalt',
+                explanation: 'Bei „genauso ... wie“ steht immer die Grundform (Positiv: kalt)!'
+            },
+            {
+                sentence: ['In', 'der', 'Disco', 'war', 'die', 'Musik', 'am', 'lautsten.'],
+                wrongIdx: 7,
+                fix: 'am lautesten',
+                explanation: 'Nach -t braucht der Superlativ ein Extra-„e“: am lautesten!'
+            }
+        ];
+
+        function renderErrorHunter() {
+            const list = document.getElementById('error-hunter-list');
+            list.innerHTML = errorHunterData.map((item, idx) => `
+                <div id="eh-card-${idx}" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
+                    <div class="flex flex-wrap gap-1.5">
+                        ${item.sentence.map((word, wIdx) => `
+                            <button onclick="checkErrorWord(${idx}, ${wIdx}, this)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium hover:border-rose-500 transition">
+                                ${word}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="eh-fb-${idx}" class="text-xs text-slate-500 dark:text-slate-400">👆 Klicke auf das falsche Wort!</p>
+                </div>
+            `).join('');
+        }
+
+        function checkErrorWord(idx, wIdx, btn) {
+            const item = errorHunterData[idx];
+            const fb = document.getElementById(`eh-fb-${idx}`);
+            const card = document.getElementById(`eh-card-${idx}`);
+
+            if (wIdx === item.wrongIdx) {
+                btn.className = 'px-2.5 py-1 rounded-lg bg-rose-500 text-white line-through text-xs sm:text-sm font-bold';
+                card.classList.add('border-emerald-500');
+                fb.className = 'text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 p-2 rounded-xl animate-pop';
+                fb.innerHTML = `✅ Gefunden! Richtig ist: <strong>${item.fix}</strong>.<br><span class="font-normal opacity-90">${item.explanation}</span>`;
+                addXP(`eh-${idx}`, 10);
+            } else {
+                btn.classList.add('border-amber-400');
+                fb.className = 'text-xs font-semibold text-amber-600 dark:text-amber-400';
+                fb.textContent = '🤔 Dieses Wort ist grammatikalisch okay. Such weiter!';
+            }
+        }
+
+        // ==========================================
+        // SECTION 4: FREER PRACTICE & LIVE CHECKER
+        // ==========================================
+        const topicPrompts = [
+            {
+                title: '🎵 Musik: Spotify vs. Live-Konzerte',
+                desc: 'Vergleiche Musik hören auf Spotify mit einem Live-Konzert. Was ist teurer, was ist emotionaler, was ist am besten?'
+            },
+            {
+                title: '🏫 Schule: 8:00 Uhr Start vs. 10:00 Uhr Start',
+                desc: 'Sollte die Schule später anfangen? Vergleiche den frühen Schulstart mit einem späteren Start!'
+            },
+            {
+                title: '🎮 Gaming: Konsole vs. Gaming-PC vs. Handy',
+                desc: 'Welche Plattform ist am besten? Vergleiche Preis, Grafik und Spaßfaktor!'
+            },
+            {
+                title: '☀️ Jahreszeiten: Sommer vs. Winter',
+                desc: 'Was magst du lieber? Vergleiche Wetter, Kleidung, Ferien und Aktivitäten!'
+            }
+        ];
+        let currentPromptIdx = 0;
+
+        function nextTopicPrompt() {
+            currentPromptIdx = (currentPromptIdx + 1) % topicPrompts.length;
+            const p = topicPrompts[currentPromptIdx];
+            document.getElementById('topic-prompt-title').textContent = p.title;
+            document.getElementById('topic-prompt-desc').textContent = p.desc;
+        }
+
+        function analyzeFreerText() {
+            const text = document.getElementById('freer-textarea').value;
+            const words = text.trim() ? text.trim().split(/\s+/) : [];
+            document.getElementById('word-count-badge').textContent = `${words.length} Wörter`;
+
+            const lower = text.toLowerCase();
+
+            // Heuristic checks for live student feedback
+            const hasAls = /\bals\b/.test(lower);
+            const hasWie = /\bwie\b/.test(lower);
+            const hasKomp = /\b(besser|mehr|lieber|höher|größer|älter|jünger|teurer|schneller|cooler|spannender|länger|kürzer|[a-zäöüß]{3,}er)\b/.test(lower);
+            const hasSup = /\bam\s+[a-zäöüß]+(sten|testen)\b/.test(lower);
+
+            updateChecklistBadge('chk-als', hasAls);
+            updateChecklistBadge('chk-wie', hasWie);
+            updateChecklistBadge('chk-komp', hasKomp);
+            updateChecklistBadge('chk-sup', hasSup);
+        }
+
+        function updateChecklistBadge(id, passed) {
+            const el = document.getElementById(id);
+            const dot = el.querySelector('.status-dot');
+            if (passed) {
+                dot.textContent = '✅';
+                el.classList.add('border-emerald-500', 'bg-emerald-50/50', 'dark:bg-emerald-950/30');
+            } else {
+                dot.textContent = '⬜';
+                el.classList.remove('border-emerald-500', 'bg-emerald-50/50', 'dark:bg-emerald-950/30');
+            }
+        }
+
+        function copyFreerText() {
+            const textarea = document.getElementById('freer-textarea');
+            if (!textarea.value.trim()) {
+                showToast('Schreib zuerst einen kurzen Text!', '✍️');
+                return;
+            }
+            textarea.select();
+            document.execCommand('copy');
+            showToast('Dein Text wurde in die Zwischenablage kopiert!', '📋');
+        }
+
+        function claimFreerXP() {
+            const text = document.getElementById('freer-textarea').value.trim();
+            if (text.split(/\s+/).length < 12) {
+                showToast('Schreib bitte mindestens 12 Wörter für deinen Hot Take!', '✍️');
+                return;
+            }
+            addXP('freer-task', 50);
+            const btn = document.getElementById('btn-claim-freer');
+            btn.textContent = 'Abgeschlossen! (+50 XP) ✅';
+            btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+            btn.classList.add('bg-indigo-600');
+            showToast('Stark gemacht! +50 XP für deine Produktion!', '🎉');
+        }
+
+        // ==========================================
+        // INITIALIZE ALL MODULES ON LOAD
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPolls();
+            renderIrregularCards();
+            renderMatrix();
+            renderAlsWie();
+            renderGapFill();
+            renderShowdown();
+            renderJumbles();
+            renderErrorHunter();
+        });
+    </script>
+</body>
+</html>
